@@ -5,6 +5,7 @@ import com.bookstore.model.Book;
 import com.bookstore.repository.BookRepository;
 import jakarta.persistence.PersistenceException;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -46,6 +47,14 @@ public class BookRepositoryImpl implements BookRepository {
                     .getResultList();
         } catch (PersistenceException e) {
             throw new DataProcessingException("Can't retrieve books", e);
+        }
+    }
+
+    @Override
+    public Optional<Book> findById(final Long id) {
+        try (Session session = sessionFactory.openSession()) {
+            Book book = session.find(Book.class, id);
+            return book != null ? Optional.of(book) : Optional.empty();
         }
     }
 }
