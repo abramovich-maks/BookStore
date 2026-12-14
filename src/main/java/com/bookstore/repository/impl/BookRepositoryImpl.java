@@ -1,23 +1,21 @@
 package com.bookstore.repository.impl;
 
+import com.bookstore.exception.DataProcessingException;
 import com.bookstore.model.Book;
 import com.bookstore.repository.BookRepository;
+import jakarta.persistence.PersistenceException;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+@RequiredArgsConstructor
 @Repository
 public class BookRepositoryImpl implements BookRepository {
 
     private final SessionFactory sessionFactory;
-
-    @Autowired
-    public BookRepositoryImpl(final SessionFactory sessionFactory) {
-        this.sessionFactory = sessionFactory;
-    }
 
     @Override
     public Book save(final Book book) {
@@ -33,7 +31,7 @@ public class BookRepositoryImpl implements BookRepository {
             if (transaction != null) {
                 transaction.rollback();
             }
-            throw new RuntimeException("Can't save book to DB", e);
+            throw new DataProcessingException("Can't save book to DB", e);
         } finally {
             if (session != null) {
                 session.close();
@@ -46,8 +44,8 @@ public class BookRepositoryImpl implements BookRepository {
         try (Session session = sessionFactory.openSession()) {
             return session.createQuery("from Book", Book.class)
                     .getResultList();
-        } catch (Exception e) {
-            throw new RuntimeException("Can't retrieve books", e);
+        } catch (PersistenceException e) {
+            throw new DataProcessingException("Can't retrieve books", e);
         }
     }
 }
