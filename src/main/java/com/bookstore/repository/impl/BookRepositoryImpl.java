@@ -53,8 +53,7 @@ public class BookRepositoryImpl implements BookRepository {
     @Override
     public Optional<Book> findById(final Long id) {
         try (Session session = sessionFactory.openSession()) {
-            Book book = session.find(Book.class, id);
-            return book != null ? Optional.of(book) : Optional.empty();
+            return Optional.ofNullable(session.find(Book.class, id));
         }
     }
 }
