@@ -54,6 +54,8 @@ public class BookRepositoryImpl implements BookRepository {
     public Optional<Book> findById(final Long id) {
         try (Session session = sessionFactory.openSession()) {
             return Optional.ofNullable(session.find(Book.class, id));
+        } catch (PersistenceException e) {
+            throw new DataProcessingException("Can't retrieve book by id: " + id, e);
         }
     }
 }
