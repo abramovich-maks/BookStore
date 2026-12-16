@@ -6,11 +6,14 @@ import com.bookstore.dto.CreateBookRequestDto;
 import com.bookstore.model.Book;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Mappings;
 
 @Mapper(config = MapperConfig.class)
 public interface BookMapper {
     BookDto toDto(Book book);
 
-    @Mapping(target = "id", ignore = true)
+    @Mappings({
+            @Mapping(target = "deleted", ignore = true),
+            @Mapping(target = "id", ignore = true)})
     Book toModel(CreateBookRequestDto createBookRequestDto);
 }
