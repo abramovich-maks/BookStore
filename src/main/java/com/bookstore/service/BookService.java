@@ -2,6 +2,7 @@ package com.bookstore.service;
 
 import com.bookstore.dto.BookDto;
 import com.bookstore.dto.CreateBookRequestDto;
+import com.bookstore.dto.UpdateBookRequestDto;
 import java.util.List;
 
 public interface BookService {
@@ -12,4 +13,6 @@ public interface BookService {
     BookDto findById(Long id);
 
     void deleteById(Long id);
+
+    BookDto updateBook(Long id, UpdateBookRequestDto updateBookRequestDto);
 }
