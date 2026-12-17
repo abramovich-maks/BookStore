@@ -20,3 +20,5 @@ buildNumber.properties
 /.idea/
 .DS_Store
 *.log
+/postman/
+/.postman/
