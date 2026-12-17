@@ -41,6 +41,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @Transactional
     public void deleteById(final Long id) {
         Book book = getBook(id);
         bookRepository.delete(book);
@@ -50,12 +51,7 @@ public class BookServiceImpl implements BookService {
     @Transactional
     public BookDto updateBook(final Long id, final UpdateBookRequestDto updateBookRequestDto) {
         Book book = getBook(id);
-        book.setTitle(updateBookRequestDto.title());
-        book.setAuthor(updateBookRequestDto.author());
-        book.setIsbn(updateBookRequestDto.isbn());
-        book.setPrice(updateBookRequestDto.price());
-        book.setDescription(updateBookRequestDto.description());
-        book.setCoverImage(updateBookRequestDto.coverImage());
+        bookMapper.updateBookFromDto(updateBookRequestDto, book);
         return bookMapper.toDto(book);
     }
 

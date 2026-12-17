@@ -47,7 +47,6 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
     public BookDto updateBook(@PathVariable Long id,
                               @RequestBody UpdateBookRequestDto updateBookRequestDto) {
         return bookService.updateBook(id, updateBookRequestDto);
