@@ -16,14 +16,26 @@ public class PriceSpecificationProvider implements SpecificationProvider<Book> {
 
     @Override
     public Specification<Book> getSpecification(String[] params) {
-        BigDecimal minPrice = new BigDecimal(params[0]);
-        BigDecimal maxPrice = new BigDecimal(params[1]);
+        try {
+            BigDecimal minPrice = new BigDecimal(params[0]);
+            BigDecimal maxPrice = new BigDecimal(params[1]);
 
-        return (root, query, criteriaBuilder) ->
-                criteriaBuilder.between(
-                        root.get("price"),
-                        minPrice,
-                        maxPrice
-                );
+            if (minPrice.compareTo(BigDecimal.ZERO) < 0
+                    || maxPrice.compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException("Prices cannot be negative");
+            }
+            if (minPrice.compareTo(maxPrice) > 0) {
+                throw new IllegalArgumentException(
+                        "Minimum price cannot be greater than maximum price");
+            }
+            return (root, query, criteriaBuilder) ->
+                    criteriaBuilder.between(
+                            root.get("price"),
+                            minPrice,
+                            maxPrice
+                    );
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Price values must be valid number", e);
+        }
     }
 }
