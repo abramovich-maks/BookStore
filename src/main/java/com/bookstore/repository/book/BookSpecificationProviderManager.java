@@ -18,8 +18,7 @@ public class BookSpecificationProviderManager implements SpecificationProviderMa
         return bookSpecificationProviders.stream()
                 .filter(b -> b.getKey().equals(key))
                 .findFirst()
-                .orElseThrow(() ->
-                        new RuntimeException(
-                                "Can't find correct specification provider for key: " + key));
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Unknown specification provider: " + key));
     }
 }

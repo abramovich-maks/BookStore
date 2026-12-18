@@ -29,7 +29,10 @@ public class BookSpecificationBuilder implements SpecificationBuilder<Book> {
             spec = spec.and(bookSpecificationProviderManager.getSpecificationProvider("isbn")
                     .getSpecification(searchParameters.isbns()));
         }
-        if (searchParameters.prices() != null && searchParameters.prices().length == 2) {
+        if (searchParameters.prices() != null) {
+            if (searchParameters.prices().length != 2) {
+                throw new IllegalArgumentException("Price range must contain exactly two values");
+            }
             spec = spec.and(bookSpecificationProviderManager.getSpecificationProvider("price")
                     .getSpecification(searchParameters.prices()));
         }
