@@ -2,6 +2,7 @@ package com.bookstore.service.impl;
 
 import com.bookstore.dto.BookDto;
 import com.bookstore.dto.CreateBookRequestDto;
+import com.bookstore.dto.UpdateBookRequestDto;
 import com.bookstore.exception.EntityNotFoundException;
 import com.bookstore.mapper.BookMapper;
 import com.bookstore.model.Book;
@@ -10,6 +11,7 @@ import com.bookstore.service.BookService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
@@ -34,8 +36,27 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookDto findById(final Long id) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Can't find book by id: " + id));
+        Book book = getBook(id);
         return bookMapper.toDto(book);
+    }
+
+    @Override
+    @Transactional
+    public void deleteById(final Long id) {
+        Book book = getBook(id);
+        bookRepository.delete(book);
+    }
+
+    @Override
+    @Transactional
+    public BookDto updateBook(final Long id, final UpdateBookRequestDto updateBookRequestDto) {
+        Book book = getBook(id);
+        bookMapper.updateBookFromDto(updateBookRequestDto, book);
+        return bookMapper.toDto(book);
+    }
+
+    private Book getBook(final Long id) {
+        return bookRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Can't find book by id: " + id));
     }
 }
