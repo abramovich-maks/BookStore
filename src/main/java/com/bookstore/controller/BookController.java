@@ -1,6 +1,7 @@
 package com.bookstore.controller;
 
 import com.bookstore.dto.BookDto;
+import com.bookstore.dto.BookSearchParametersDto;
 import com.bookstore.dto.CreateBookRequestDto;
 import com.bookstore.dto.UpdateBookRequestDto;
 import com.bookstore.service.BookService;
@@ -50,5 +51,10 @@ public class BookController {
     public BookDto updateBook(@PathVariable Long id,
                               @RequestBody UpdateBookRequestDto updateBookRequestDto) {
         return bookService.updateBook(id, updateBookRequestDto);
+    }
+
+    @GetMapping("/search")
+    public List<BookDto> search(BookSearchParametersDto searchParameters) {
+        return bookService.search(searchParameters);
     }
 }
