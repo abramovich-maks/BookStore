@@ -8,10 +8,11 @@ import com.bookstore.service.BookService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,8 +35,9 @@ public class BookController {
     @GetMapping
     @Operation(
             summary = "Get all books",
-            description = "Get a list of all available books")
-    public List<BookDto> getAll(@ParameterObject Pageable pageable) {
+            description = "Returns a paginated list of books")
+    public Page<BookDto> getAll(@ParameterObject
+                                @PageableDefault(sort = "id") Pageable pageable) {
         return bookService.findAll(pageable);
     }
 
@@ -80,15 +82,16 @@ public class BookController {
             summary = "Search books",
             description = """
                     Searches for books using one or more criteria:
-                    - title: case-insensitive partial matching;
-                    - author: case-insensitive partial matching;
-                    - ISBN: exact matching;
+                    - titles: case-insensitive partial matching;
+                    - authors: case-insensitive partial matching;
+                    - isbns: exact matching;
                     - prices: minimum and maximum price range.
                     """
     )
-    public List<BookDto> search(
+    public Page<BookDto> search(
             @ParameterObject @Valid BookSearchParametersDto searchParameters,
-            @ParameterObject Pageable pageable) {
+            @ParameterObject
+            @PageableDefault(sort = "id") Pageable pageable) {
         return bookService.search(searchParameters, pageable);
     }
 }
